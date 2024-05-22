@@ -20,14 +20,14 @@
 #    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 #############################################################################
-from odoo import http
-from odoo.http import request
+# from odoo import http
+# from odoo.http import request
 
 
-class UnderMaintenance(http.Controller):
-    @http.route('/maintenance', website=True, page=True,
-                auth='public', csrf=False)
-    def maintenance_request_thanks(self):
-        """Maintenance Page"""
-        return (request.render
-                ('website_maintenance_page.customers_request_thank_page'))
+# class UnderMaintenance(http.Controller):
+#     @http.route('/maintenance', website=True, page=True,
+#                 auth='public', csrf=False)
+#     def maintenance_request_thanks(self):
+#         """Maintenance Page"""
+#         return (request.render
+#                 ('website_maintenance_page.customers_request_thank_page'))
