@@ -20,4 +20,24 @@
 #    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 #############################################################################
-from . import website_maintenance
+{
+    'name': 'Website Maintenance Page',
+    'version': '17.0.1.0.0',
+    'category': 'Website',
+    'summary': 'Shows maintenance page for public users',
+    'description': 'The app allows users to redirect all website public '
+                   'pages to maintenance pages',
+    'author': 'Cybrosys Techno Solutions',
+    'company': 'Cybrosys Techno Solutions',
+    'maintainer': 'Cybrosys Techno Solutions',
+    'website': 'https://www.cybrosys.com',
+    'depends': ['website'],
+    'data': ['views/res_config_settings_views.xml',
+             'views/maintenance_templates.xml'
+             ],
+    'images': ['static/description/banner.jpg'],
+    'license': 'AGPL-3',
+    'installable': True,
+    'auto_install': False,
+    'application': False,
+}
