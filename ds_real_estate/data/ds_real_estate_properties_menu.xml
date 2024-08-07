@@ -1,0 +1,13 @@
+<odoo>
+    <menuitem id="ds_real_estate_root" name="DS Real Estate"/>
+    
+    <menuitem id="ds_real_estate_properties_menu" name="Properties" parent="ds_real_estate_root" action="ds_real_estate_properties_action"/>
+
+    <menuitem id="ds_real_estate_settings_menu" name="Settings" parent="ds_real_estate_root"/>
+    <menuitem id="ds_real_estate_property_type_menu" name="Property Type" parent="ds_real_estate_settings_menu" action="ds_real_estate_property_type_action"/>
+
+    <menuitem id="ds_real_estate_property_tag_menu" name="Property Tags" parent="ds_real_estate_settings_menu" action="ds_real_estate_property_tag_action"/>
+</odoo>
+
+
+

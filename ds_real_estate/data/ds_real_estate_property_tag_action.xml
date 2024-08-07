@@ -1,0 +1,7 @@
+<odoo>
+    <record id="ds_real_estate_property_tag_action" model="ir.actions.act_window">
+        <field name="name">Real Estate Property Tag</field>
+        <field name="res_model">ds.real.estate.property.tag</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

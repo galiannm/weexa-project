@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ds_real_estate_properties,ds.real.estate.properties,model_ds_real_estate_properties,base.group_user,1,1,1,1
+access_ds_real_estate_property_type,ds.real.estate.property.type,model_ds_real_estate_property_type,base.group_user,1,1,1,1
+access_ds_real_estate_property_tag,ds.real.estate.property.tag,model_ds_real_estate_property_tag,base.group_user,1,1,1,1
+

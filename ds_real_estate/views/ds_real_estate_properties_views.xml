@@ -1,0 +1,69 @@
+<odoo>
+    <record id="ds_real_estate_properties_x_ds_tree" model="ir.ui.view">
+        <field name="name">ds.real.estate.properties.tree</field>
+        <field name="model">ds.real.estate.properties</field>
+        <field name="arch" type="xml">
+            <tree string="Real Estate Properties">
+                <field name="title"/>
+            </tree>
+        </field>
+    </record>
+
+        <record id="ds_real_estate_properties_x_ds_form" model="ir.ui.view">
+        <field name="name">ds.real.estate.properties.form</field>
+        <field name="model">ds.real.estate.properties</field>
+        <field name="arch" type="xml">
+            <form string="Real Estate Property Form">
+                <sheet>
+                    <header>
+                        <div style="float: right;">
+                            <field name="title" widget="char" style="font-size: 35px; font-weight: bold;" options="{'no_label': True}"/>
+                            <field name="image" widget="image" style="width: 150px; height: 150px;" options="{'no_label': True}"/>
+                        </div>
+                    </header>
+                    <group>
+                        <group>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="is_rent"/>
+                            <field name="is_sell"/>
+                            <field name="rent_price" invisible="not is_rent"/>
+                            <field name="sell_price" invisible="not is_sell"/>
+                        </group>
+                        <group>
+                            <field name="owner_ids"/>
+                            <field name="type_ids" options="{'no_create_edit': True, 'no_create': True}"/>
+                            <field name="address"/>
+                            <field name="availability_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <group>
+                                <field name="description"/>
+                            </group>
+                        </page>
+                        <page string="Additional Information">
+                            <group>
+                                <field name="additional_document_link"/>
+                                <field name="additional_property_description_link"/>
+                            </group>
+                        </page>
+                        <page string="Internal Notes">
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="ds_real_estate_properties_x_ds_search" model="ir.ui.view">
+        <field name="name">ds.real.estate.properties.search</field>
+        <field name="model">ds.real.estate.properties</field>
+        <field name="arch" type="xml">
+            <search string="Real Estate Property Search">
+                <field name="type_ids"/>
+            </search>
+        </field>
+    </record>
+</odoo>
