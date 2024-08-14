@@ -4,7 +4,7 @@
         <field name="model">ds.real.estate.properties</field>
         <field name="arch" type="xml">
             <tree string="Real Estate Properties">
-                <field name="title"/>
+                <field name="name"/>
             </tree>
         </field>
     </record>
@@ -17,38 +17,76 @@
                 <sheet>
                     <header>
                         <div style="float: right;">
-                            <field name="title" widget="char" style="font-size: 35px; font-weight: bold;" options="{'no_label': True}"/>
+                            <field name="name" widget="char" style="font-size: 35px; font-weight: bold;" options="{'no_label': True}"/>
                             <field name="image" widget="image" style="width: 150px; height: 150px;" options="{'no_label': True}"/>
                         </div>
                     </header>
                     <group>
                         <group>
                             <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
-                            <field name="is_rent"/>
-                            <field name="is_sell"/>
-                            <field name="rent_price" invisible="not is_rent"/>
-                            <field name="sell_price" invisible="not is_sell"/>
+                            <field name="type_ids" options="{'no_create_edit': True, 'no_create': True}"/>
+                            <field name="url_document"/>
+                            <field name="owner_ids"/>
                         </group>
                         <group>
-                            <field name="owner_ids"/>
-                            <field name="type_ids" options="{'no_create_edit': True, 'no_create': True}"/>
-                            <field name="address"/>
-                            <field name="availability_date"/>
+                            <label for="street" string="Address"/>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street..." class="o_address_street"/>
+                                <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" class="o_address_state" placeholder="State" options="{'no_open': True, 'no_quick_create': True}" context="{'default_country_id': country_id}"/>
+                                <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                            </div>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <separator string="Rent"/>
+                            <field name="is_rent"/>
+                            <field name="rent_price" invisible="not is_rent"/>
+                            <field name="rent_availability_date" invisible="not is_rent"/>
+                        </group>
+                        <group>
+                            <separator string="Sale"/>
+                            <field name="is_sell"/>
+                            <field name="sell_price" invisible="not is_sell"/>
+                            <field name="sell_availability_date" invisible="not is_sell"/>
                         </group>
                     </group>
                     <notebook>
-                        <page string="Description">
+                        <page string="Details">
                             <group>
-                                <field name="description"/>
+                                <group>
+                                    <field name="url_description"/>
+                                    <field name="transport_proximity"/>
+                                    <field name="bedrooms"/>
+                                    <field name="bathrooms"/>
+                                    <field name="sqm"/>
+                                    <field name="furnishing"/>
+                                </group>
+                                <group>
+                                    <separator string="Facilities and Amenities"/>
+                                    <field name="has_garden" invisible="not has_garden and id"/>
+                                    <field name="has_garage" invisible="not has_garage and id"/>
+                                    <field name="has_pool" invisible="not has_pool and id"/>
+                                    <field name="has_security" invisible="not has_security and id"/>
+                                    <field name="has_balcony" invisible="not has_balcony and id"/>
+                                    <field name="has_gym" invisible="not has_gym and id"/>
+                                    <field name="has_playground" invisible="not has_playground and id"/>
+                                    <field name="has_car_park" invisible="not has_car_park and id"/>
+                                </group>
                             </group>
                         </page>
                         <page string="Additional Information">
                             <group>
-                                <field name="additional_document_link"/>
-                                <field name="additional_property_description_link"/>
+                                <field name="description" placeholder="Description..." nolabel="1" colspan="2"/>
                             </group>
                         </page>
                         <page string="Internal Notes">
+                            <group>
+                                <field name="comment" placeholder="Internal notes..." nolabel="1" colspan="2"/>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>
