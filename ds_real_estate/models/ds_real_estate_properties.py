@@ -7,14 +7,14 @@ class RealEstateProperties(models.Model):
     name = fields.Char('Property Name')
     description = fields.Html(string='Description')
     tag_ids = fields.Many2many('ds.real.estate.property.tag', string="Tags")
-    type_ids = fields.Many2one(
+    type_id = fields.Many2one(
         'ds.real.estate.property.type', 
         string="Property Type", 
         required=True)
-    owner_ids = fields.Many2one('res.partner', string='Owner', required=True)
+    owner_id = fields.Many2one('res.partner', string='Owner', required=True)
     transport_proximity = fields.Char("Proximity to Public Transport")
-    bedrooms = fields.Integer('Bedroom(s)')
-    bathrooms = fields.Integer('Bathroom(s)')
+    bedroom = fields.Integer('Bedroom(s)')
+    bathroom = fields.Integer('Bathroom(s)')
     sqm = fields.Float('Sqm')
     furnishing = fields.Selection(
         string='Furnishing',

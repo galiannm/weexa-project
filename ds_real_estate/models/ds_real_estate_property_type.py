@@ -5,6 +5,6 @@ class RealEstatePropertyType(models.Model):
     _description = "Property Type"
     _order = 'name'
 
-    name = fields.Char('Name', required=True)
-    property_ids = fields.One2many('ds.real.estate.properties', 'type_ids', string='Properties')
+    name = fields.Char('Property Type Name', required=True)
+    property_ids = fields.One2many('ds.real.estate.properties', 'type_id', string='Properties')
 
