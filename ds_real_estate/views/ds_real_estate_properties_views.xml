@@ -16,13 +16,19 @@
             <form string="Real Estate Property Form">
                 <sheet>
                     <header>
-                        <div style="float: right;">
-                            <field name="name" widget="char" style="font-size: 35px; font-weight: bold;" options="{'no_label': True}"/>
-                            <field name="image" widget="image" style="width: 150px; height: 150px;" options="{'no_label': True}"/>
+                        <field name="image" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                        <div class="oe_title">
+                            <label for="name" string="Property Name"/>
+                            <h1>
+                                <div class="d-flex">
+                                    <field class="text-break" name="name" options="{'line_breaks': False}" widget="text" placeholder="e.g. Property 1"/>
+                                </div>
+                            </h1>
                         </div>
                     </header>
                     <group>
                         <group>
+                            <field name="default_code"/>
                             <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                             <field name="type_id" options="{'no_create_edit': True, 'no_create': True}"/>
                             <field name="url_document"/>
@@ -42,45 +48,33 @@
                     </group>
                     <group>
                         <group>
-                            <separator string="Rent"/>
+                            <separator string="For Rent"/>
                             <field name="is_rent"/>
+                            <field name="currency_id" invisible="1"/>
                             <field name="rent_price" invisible="not is_rent"/>
                             <field name="rent_availability_date" invisible="not is_rent"/>
                         </group>
                         <group>
-                            <separator string="Sale"/>
-                            <field name="is_sell"/>
-                            <field name="sell_price" invisible="not is_sell"/>
-                            <field name="sell_availability_date" invisible="not is_sell"/>
+                            <separator string="For Sale"/>
+                            <field name="is_sale"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="sale_price" invisible="not is_sale"/>
+                            <field name="sale_availability_date" invisible="not is_sale"/>
                         </group>
                     </group>
                     <notebook>
-                        <page string="Details">
+                        <page string="Features">
                             <group>
                                 <group>
-                                    <field name="url_description"/>
-                                    <field name="transport_proximity"/>
                                     <field name="bedroom"/>
                                     <field name="bathroom"/>
                                     <field name="sqm"/>
+                                    <field name="floor"/>
                                     <field name="furnishing"/>
                                 </group>
                                 <group>
-                                    <separator string="Facilities and Amenities"/>
-                                    <field name="has_garden" invisible="not has_garden and id"/>
-                                    <field name="has_garage" invisible="not has_garage and id"/>
-                                    <field name="has_pool" invisible="not has_pool and id"/>
-                                    <field name="has_security" invisible="not has_security and id"/>
-                                    <field name="has_balcony" invisible="not has_balcony and id"/>
-                                    <field name="has_gym" invisible="not has_gym and id"/>
-                                    <field name="has_playground" invisible="not has_playground and id"/>
-                                    <field name="has_car_park" invisible="not has_car_park and id"/>
+                                    <field name="url_description"/>
                                 </group>
-                            </group>
-                        </page>
-                        <page string="Additional Information">
-                            <group>
-                                <field name="description" placeholder="Description..." nolabel="1" colspan="2"/>
                             </group>
                         </page>
                         <page string="Internal Notes">
