@@ -32,7 +32,6 @@ class RealEstateProperties(models.Model):
     state_id = fields.Many2one("res.country.state", string='State', ondelete='restrict', domain="[('country_id', '=?', country_id)]")
     country_id = fields.Many2one('res.country', string='Country', ondelete='restrict')
 
-    # currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.ref('base.THB'))
     company_id = fields.Many2one(
         'res.company', 'Company', index=True)
     currency_id = fields.Many2one(

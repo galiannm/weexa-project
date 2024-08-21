@@ -5,11 +5,22 @@
         <field name="arch" type="xml">
             <tree string="Real Estate Properties">
                 <field name="name"/>
+                <field name="type_id"/>
+                <field name="is_rent"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="rent_price" invisible="not is_rent"/>
+                <field name="is_sale"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="sale_price" invisible="not is_sale"/>
+                <field name="bedroom"/>
+                <field name="bathroom"/>
+                <field name="sqm"/>
+                <field name="floor"/>
             </tree>
         </field>
     </record>
 
-        <record id="ds_real_estate_properties_x_ds_form" model="ir.ui.view">
+    <record id="ds_real_estate_properties_x_ds_form" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.form</field>
         <field name="model">ds.real.estate.properties</field>
         <field name="arch" type="xml">
@@ -87,6 +98,27 @@
             </form>
         </field>
     </record>
+
+    <record id="ds_real_estate_properties_view_kanban" model="ir.ui.view">
+        <field name="name">ds.real.estate.properties.kanban</field>
+        <field name="model">ds.real.estate.properties</field>
+        <field name="arch" type="xml">
+            <kanban string="Real Estate Property Kanban View">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <field name="name"/>
+                            <field name="image"/>
+                            <field name="tag_ids"/>
+                            <field name="type_id"/>
+                            <field name="city"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
 
     <!-- Search View -->
     <record id="ds_real_estate_properties_x_ds_search" model="ir.ui.view">
