@@ -7,15 +7,14 @@
                 <field name="name"/>
                 <field name="type_id"/>
                 <field name="is_rent"/>
-                <field name="currency_id" invisible="1"/>
-                <field name="rent_price" invisible="not is_rent"/>
+                <field name="rent_price" widget='monetary' options="{'currency_field': 'currency_id'}" invisible="not is_rent"/>
                 <field name="is_sale"/>
-                <field name="currency_id" invisible="1"/>
-                <field name="sale_price" invisible="not is_sale"/>
+                <field name="sale_price" widget='monetary' options="{'currency_field': 'currency_id'}" invisible="not is_sale"/>
                 <field name="bedroom"/>
                 <field name="bathroom"/>
                 <field name="sqm"/>
                 <field name="floor"/>
+                <field name="currency_id" column_invisible="2"/>
             </tree>
         </field>
     </record>
@@ -39,6 +38,7 @@
                     </header>
                     <group>
                         <group>
+                            <field name="parent_id"/>
                             <field name="default_code"/>
                             <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                             <field name="type_id" options="{'no_create_edit': True, 'no_create': True}"/>
@@ -88,6 +88,44 @@
                                 </group>
                             </group>
                         </page>
+                        <page string="Child Properties">
+                            <field name="child_ids">
+                                <kanban string="Real Estate Properties">
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="oe_kanban_global_click o_kanban_partner" style="display: flex; align-items: center;">
+
+                                                <div class="o_kanban_image_left" style="width: 60px; height: 60px; margin-right: 10px; flex-shrink: 0;">
+                                                    <field name="image" widget="image" class="img img-fluid" style="width: 100%; height: 100%; object-fit: cover;"/>
+                                                </div>
+                                                <div class="o_kanban_details" style="flex-grow: 1;">
+                                                    <strong><field name="name"/></strong>
+                                                    <div class="text-muted">
+                                                        <span><field name="parent_id"/></span><br/>
+                                                        <span><field name="city"/> , <field name="country_id"/></span>
+                                                    </div>
+                                                    <div class="o_kanban_tags" style="margin-top: 8px;">
+                                                        <span>
+                                                            Rent: <field name="currency_id" invisible="1"/> <field name="rent_price"/> | 
+                                                            Sale: <field name="currency_id" invisible="1"/> <field name="sale_price"/>
+                                                        </span>
+                                                    </div>
+                                                    <div class="o_kanban_tags" style="margin-top: 8px;">
+                                                        <span class="badge badge-light"><i class="fa fa-expand"></i> <field name="sqm"/></span>
+                                                        <span class="badge badge-light"><i class="fa fa-bed"></i> <field name="bedroom"/></span>
+                                                        <span class="badge badge-light"><i class="fa fa-bath"></i> <field name="bathroom"/></span>
+                                                        <span class="badge badge-light"><i class="fa fa-building"></i> <field name="floor"/></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                        <xpath expr="//kanban" position="attributes">
+                                            <attribute name="class">o_kanban_view</attribute>
+                                        </xpath>
+                                </kanban>
+                            </field>
+                        </page>
                         <page string="Internal Notes">
                             <group>
                                 <field name="comment" placeholder="Internal notes..." nolabel="1" colspan="2"/>
@@ -103,24 +141,44 @@
         <field name="name">ds.real.estate.properties.kanban</field>
         <field name="model">ds.real.estate.properties</field>
         <field name="arch" type="xml">
-            <kanban string="Real Estate Property Kanban View">
+            <kanban string="Real Estate Properties">
                 <templates>
                     <t t-name="kanban-box">
-                        <div class="oe_kanban_global_click">
-                            <field name="name"/>
-                            <field name="image"/>
-                            <field name="tag_ids"/>
-                            <field name="type_id"/>
-                            <field name="city"/>
+                        <div class="oe_kanban_global_click o_kanban_partner" style="display: flex; align-items: center;">
+
+                            <div class="o_kanban_image_left" style="width: 60px; height: 60px; margin-right: 10px; flex-shrink: 0;">
+                                <field name="image" widget="image" class="img img-fluid" style="width: 100%; height: 100%; object-fit: cover;"/>
+                            </div>
+                            <div class="o_kanban_details" style="flex-grow: 1;">
+                                <strong><field name="name"/></strong>
+                                <div class="text-muted">
+                                    <span><field name="parent_id"/></span><br/>
+                                    <span><field name="city"/> , <field name="country_id"/></span>
+                                </div>
+                                <div class="o_kanban_tags" style="margin-top: 8px;">
+                                    <span>
+                                        Rent: <field name="currency_id" invisible="1"/> <field name="rent_price"/> | 
+                                        Sale: <field name="currency_id" invisible="1"/> <field name="sale_price"/>
+                                    </span>
+                                </div>
+                                <div class="o_kanban_tags" style="margin-top: 8px;">
+                                    <span class="badge badge-light"><i class="fa fa-expand"></i> <field name="sqm"/></span>
+                                    <span class="badge badge-light"><i class="fa fa-bed"></i> <field name="bedroom"/></span>
+                                    <span class="badge badge-light"><i class="fa fa-bath"></i> <field name="bathroom"/></span>
+                                    <span class="badge badge-light"><i class="fa fa-building"></i> <field name="floor"/></span>
+                                </div>
+                            </div>
                         </div>
                     </t>
                 </templates>
+                <xpath expr="//kanban" position="attributes">
+                    <attribute name="class">o_kanban_view</attribute>
+                </xpath>
             </kanban>
         </field>
     </record>
+    
 
-
-    <!-- Search View -->
     <record id="ds_real_estate_properties_x_ds_search" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.search</field>
         <field name="model">ds.real.estate.properties</field>
@@ -131,3 +189,5 @@
         </field>
     </record>
 </odoo>
+
+

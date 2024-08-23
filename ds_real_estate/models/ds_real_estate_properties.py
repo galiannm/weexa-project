@@ -36,8 +36,6 @@ class RealEstateProperties(models.Model):
         'res.company', 'Company', index=True)
     currency_id = fields.Many2one(
         'res.currency', 'Currency', compute='_compute_currency_id')
-    cost_currency_id = fields.Many2one(
-        'res.currency', 'Cost Currency', compute='_compute_cost_currency_id')
     rent_price = fields.Monetary('Rent Price', currency_field='currency_id')
     sale_price = fields.Monetary('Sale Price', currency_field='currency_id')
 
@@ -48,6 +46,9 @@ class RealEstateProperties(models.Model):
     url_description = fields.Char('Extra Description URL')
 
     comment = fields.Html(string='Notes')
+
+    parent_id = fields.Many2one('ds.real.estate.properties', string='Parent Property', index=True)
+    child_ids = fields.One2many('ds.real.estate.properties', 'parent_id', string='Child Properties')
 
 
     @api.depends('company_id')
@@ -61,7 +62,3 @@ class RealEstateProperties(models.Model):
         env_currency_id = self.env.company.currency_id.id
         for template in self:
             template.cost_currency_id = template.company_id.currency_id.id or env_currency_id
-
-
-
-
