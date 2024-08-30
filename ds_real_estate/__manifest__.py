@@ -13,7 +13,7 @@ Contains the features for the Real Estate industry like managing properties, pro
     'auto_install': False,
 
     'depends': [
-        'base',
+        'base', 'base_geolocalize', 'web_map',
     ],
     'data': [
         'security/ir.model.access.csv',

@@ -50,6 +50,9 @@ class RealEstateProperties(models.Model):
     parent_id = fields.Many2one('ds.real.estate.properties', string='Parent Property', index=True)
     child_ids = fields.One2many('ds.real.estate.properties', 'parent_id', string='Child Properties')
 
+    property_latitude = fields.Float(string='Geo Latitude', digits=(10, 7))
+    property_longitude = fields.Float(string='Geo Longitude', digits=(10, 7))
+    date_localization = fields.Date(string='Geolocation Date')
 
     @api.depends('company_id')
     def _compute_currency_id(self):
@@ -62,3 +65,30 @@ class RealEstateProperties(models.Model):
         env_currency_id = self.env.company.currency_id.id
         for template in self:
             template.cost_currency_id = template.company_id.currency_id.id or env_currency_id
+
+    @api.model
+    def _geo_localize(self, street='', zip='', city='', state='', country=''):
+        geo_obj = self.env['base.geocoder']
+        search = geo_obj.geo_query_address(street=street, zip=zip, city=city, state=state, country=country)
+        result = geo_obj.geo_find(search, force_country=country)
+        if result is None:
+            search = geo_obj.geo_query_address(city=city, state=state, country=country)
+            result = geo_obj.geo_find(search, force_country=country)
+        return result
+
+    def geo_localize(self):
+        # We need country names in English below
+        for property in self.with_context(lang='en_US'):
+            result = self._geo_localize(property.street,
+                                        property.zip,
+                                        property.city,
+                                        property.state_id.name,
+                                        property.country_id.name)
+
+            if result:
+                property.write({
+                    'property_latitude': result[0],
+                    'property_longitude': result[1],
+                    'date_localization': fields.Date.context_today(property)
+                })
+        return True

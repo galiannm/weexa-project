@@ -18,7 +18,7 @@
             </tree>
         </field>
     </record>
-
+    
     <record id="ds_real_estate_properties_x_ds_form" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.form</field>
         <field name="model">ds.real.estate.properties</field>
@@ -86,6 +86,27 @@
                                 <group>
                                     <field name="url_description"/>
                                 </group>
+                                <group string="Geolocation">
+                                    <label for="date_localization" string="Geo Location"/>
+                                    <div>
+                                        <span>Lat : <field name="property_latitude" nolabel="1" class="oe_inline"/></span>
+                                        <br/>
+                                        <span>Long: <field name="property_longitude" nolabel="1" class="oe_inline"/></span>
+                                        <br/>
+                                        <span invisible="not date_localization">Updated on:
+                                            <field name="date_localization" nolabel="1" readonly="1" class="oe_inline"/>
+                                            <br/>
+                                        </span>
+                                        <div name="geo_localize_button">
+                                            <button invisible="property_latitude != 0 or property_longitude != 0"
+                                                    icon="fa-gear" string="Compute based on address" title="Compute Localization"
+                                                    name="geo_localize" type="object" class="btn btn-link p-0"/>
+                                            <button invisible="property_latitude == 0 and property_longitude == 0"
+                                                    icon="fa-refresh" string="Refresh" title="Refresh Localization"
+                                                    name="geo_localize" type="object" class="btn btn-link p-0"/>
+                                        </div>
+                                    </div>
+                                </group>
                             </group>
                         </page>
                         <page string="Child Properties">
@@ -94,7 +115,7 @@
                                     <templates>
                                         <t t-name="kanban-box">
                                             <div class="oe_kanban_global_click o_kanban_partner" style="display: flex; align-items: center;">
-
+                                                
                                                 <div class="o_kanban_image_left" style="width: 60px; height: 60px; margin-right: 10px; flex-shrink: 0;">
                                                     <field name="image" widget="image" class="img img-fluid" style="width: 100%; height: 100%; object-fit: cover;"/>
                                                 </div>
@@ -120,9 +141,9 @@
                                             </div>
                                         </t>
                                     </templates>
-                                        <xpath expr="//kanban" position="attributes">
-                                            <attribute name="class">o_kanban_view</attribute>
-                                        </xpath>
+                                    <xpath expr="//kanban" position="attributes">
+                                        <attribute name="class">o_kanban_view</attribute>
+                                    </xpath>
                                 </kanban>
                             </field>
                         </page>
@@ -136,7 +157,7 @@
             </form>
         </field>
     </record>
-
+    
     <record id="ds_real_estate_properties_view_kanban" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.kanban</field>
         <field name="model">ds.real.estate.properties</field>
@@ -145,7 +166,7 @@
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click o_kanban_partner" style="display: flex; align-items: center;">
-
+                            
                             <div class="o_kanban_image_left" style="width: 60px; height: 60px; margin-right: 10px; flex-shrink: 0;">
                                 <field name="image" widget="image" class="img img-fluid" style="width: 100%; height: 100%; object-fit: cover;"/>
                             </div>
@@ -178,7 +199,7 @@
         </field>
     </record>
     
-
+    
     <record id="ds_real_estate_properties_x_ds_search" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.search</field>
         <field name="model">ds.real.estate.properties</field>
@@ -188,6 +209,21 @@
             </search>
         </field>
     </record>
+    
+    <record id="ds_real_estate_properties_x_ds_view_map" model="ir.ui.view">
+        <field name="name">ds.real.estate.properties.view.map</field>
+        <field name="model">ds.real.estate.properties</field>
+        <field name="arch" type="xml">
+            <map res_partner="id"/>
+        </field>
+    </record>
+
+    <record id="ds_real_estate_properties_action_view_map" model="ir.actions.act_window.view">
+        <field name="view_mode">map</field>
+        <field name="view_id" ref="ds_real_estate_properties_x_ds_view_map"/>
+        <field name="act_window_id" ref="ds_real_estate_properties_action"/>
+    </record>
+    
 </odoo>
 
 
