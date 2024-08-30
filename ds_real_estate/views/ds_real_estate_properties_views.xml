@@ -1,4 +1,5 @@
 <odoo>
+
     <record id="ds_real_estate_properties_x_ds_tree" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.tree</field>
         <field name="model">ds.real.estate.properties</field>
@@ -86,7 +87,7 @@
                                 <group>
                                     <field name="url_description"/>
                                 </group>
-                                <group string="Geolocation">
+                                <!-- <group string="Geolocation">
                                     <label for="date_localization" string="Geo Location"/>
                                     <div>
                                         <span>Lat : <field name="property_latitude" nolabel="1" class="oe_inline"/></span>
@@ -106,7 +107,7 @@
                                                     name="geo_localize" type="object" class="btn btn-link p-0"/>
                                         </div>
                                     </div>
-                                </group>
+                                </group> -->
                             </group>
                         </page>
                         <page string="Child Properties">
@@ -123,6 +124,7 @@
                                                     <strong><field name="name"/></strong>
                                                     <div class="text-muted">
                                                         <span><field name="parent_id"/></span><br/>
+                                                        <span><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/></span>
                                                         <span><field name="city"/> , <field name="country_id"/></span>
                                                     </div>
                                                     <div class="o_kanban_tags" style="margin-top: 8px;">
@@ -174,6 +176,7 @@
                                 <strong><field name="name"/></strong>
                                 <div class="text-muted">
                                     <span><field name="parent_id"/></span><br/>
+                                    <span><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/></span>
                                     <span><field name="city"/> , <field name="country_id"/></span>
                                 </div>
                                 <div class="o_kanban_tags" style="margin-top: 8px;">
@@ -199,18 +202,7 @@
         </field>
     </record>
     
-    
-    <record id="ds_real_estate_properties_x_ds_search" model="ir.ui.view">
-        <field name="name">ds.real.estate.properties.search</field>
-        <field name="model">ds.real.estate.properties</field>
-        <field name="arch" type="xml">
-            <search string="Real Estate Property Search">
-                <field name="type_id"/>
-            </search>
-        </field>
-    </record>
-    
-    <record id="ds_real_estate_properties_x_ds_view_map" model="ir.ui.view">
+    <!-- <record id="ds_real_estate_properties_x_ds_view_map" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.view.map</field>
         <field name="model">ds.real.estate.properties</field>
         <field name="arch" type="xml">
@@ -222,6 +214,16 @@
         <field name="view_mode">map</field>
         <field name="view_id" ref="ds_real_estate_properties_x_ds_view_map"/>
         <field name="act_window_id" ref="ds_real_estate_properties_action"/>
+    </record> -->
+    
+    <record id="ds_real_estate_properties_x_ds_search" model="ir.ui.view">
+        <field name="name">ds.real.estate.properties.search</field>
+        <field name="model">ds.real.estate.properties</field>
+        <field name="arch" type="xml">
+            <search string="Real Estate Property Search">
+                <field name="type_id"/>
+            </search>
+        </field>
     </record>
     
 </odoo>
