@@ -186,10 +186,10 @@
                                     </span>
                                 </div>
                                 <div class="o_kanban_tags" style="margin-top: 8px;">
-                                    <span class="badge badge-light"><i class="fa fa-expand"></i> <field name="sqm"/></span>
-                                    <span class="badge badge-light"><i class="fa fa-bed"></i> <field name="bedroom"/></span>
-                                    <span class="badge badge-light"><i class="fa fa-bath"></i> <field name="bathroom"/></span>
-                                    <span class="badge badge-light"><i class="fa fa-building"></i> <field name="floor"/></span>
+                                    <span class="badge badge-light"><i class="fa fa-expand" title="Size in sqm"></i> <field name="sqm"/></span>
+                                    <span class="badge badge-light"><i class="fa fa-bed" title="Number or Bedroms"></i> <field name="bedroom"/></span>
+                                    <span class="badge badge-light"><i class="fa fa-bath" title="Number of Bathrooms"></i> <field name="bathroom"/></span>
+                                    <span class="badge badge-light"><i class="fa fa-building" title="Floor"></i> <field name="floor"/></span>
                                 </div>
                             </div>
                         </div>
