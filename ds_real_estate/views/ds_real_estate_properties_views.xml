@@ -87,7 +87,7 @@
                                 <group>
                                     <field name="url_description"/>
                                 </group>
-                                <!-- <group string="Geolocation">
+                                <group string="Geolocation">
                                     <label for="date_localization" string="Geo Location"/>
                                     <div>
                                         <span>Lat : <field name="property_latitude" nolabel="1" class="oe_inline"/></span>
@@ -107,7 +107,7 @@
                                                     name="geo_localize" type="object" class="btn btn-link p-0"/>
                                         </div>
                                     </div>
-                                </group> -->
+                                </group>
                             </group>
                         </page>
                         <page string="Child Properties">
@@ -202,7 +202,7 @@
         </field>
     </record>
     
-    <!-- <record id="ds_real_estate_properties_x_ds_view_map" model="ir.ui.view">
+    <record id="ds_real_estate_properties_x_ds_view_map" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.view.map</field>
         <field name="model">ds.real.estate.properties</field>
         <field name="arch" type="xml">
@@ -211,10 +211,11 @@
     </record>
 
     <record id="ds_real_estate_properties_action_view_map" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
         <field name="view_mode">map</field>
         <field name="view_id" ref="ds_real_estate_properties_x_ds_view_map"/>
         <field name="act_window_id" ref="ds_real_estate_properties_action"/>
-    </record> -->
+    </record>
     
     <record id="ds_real_estate_properties_x_ds_search" model="ir.ui.view">
         <field name="name">ds.real.estate.properties.search</field>
